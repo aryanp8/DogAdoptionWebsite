@@ -1,0 +1,285 @@
+[
+  {
+    "kind": "learn",
+    "text": "How long should you expect to care for a dog you adopt?",
+    "explanation": "Most dogs live 10 to 15 years, so adopting is a long term commitment.",
+    "choices": [
+      {
+        "text": "2 to 4 years",
+        "is_correct": false
+      },
+      {
+        "text": "5 to 7 years",
+        "is_correct": false
+      },
+      {
+        "text": "10 to 15 years",
+        "is_correct": true
+      },
+      {
+        "text": "Only until it is fully grown",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "kind": "learn",
+    "text": "What is the 3-3-3 rule for a newly adopted dog?",
+    "explanation": "Shelter dogs need time to adjust. Expect about 3 days for them to decompress, 3 weeks to learn your routine and 3 months to really feel at home.",
+    "choices": [
+      {
+        "text": "3 walks, 3 meals and 3 naps a day",
+        "is_correct": false
+      },
+      {
+        "text": "3 days to decompress, 3 weeks to learn the routine, 3 months to feel at home",
+        "is_correct": true
+      },
+      {
+        "text": "3 vet visits in the first 3 months for 3 vaccines",
+        "is_correct": false
+      },
+      {
+        "text": "Wait 3 days before feeding, 3 before walking, 3 before training",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "kind": "learn",
+    "text": "Which of these foods is dangerous for dogs?",
+    "explanation": "Grapes and raisins can cause kidney failure in dogs. Chocolate, onions and anything with xylitol are also unsafe.",
+    "choices": [
+      {
+        "text": "Carrots",
+        "is_correct": false
+      },
+      {
+        "text": "Plain cooked chicken",
+        "is_correct": false
+      },
+      {
+        "text": "Grapes and raisins",
+        "is_correct": true
+      },
+      {
+        "text": "Plain rice",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "kind": "learn",
+    "text": "Your new dog hides and won't come out on the first day. What should you do?",
+    "explanation": "Give them a quiet spot with food and water and let them come to you. Forcing it usually makes a scared dog more scared.",
+    "choices": [
+      {
+        "text": "Pull them out so they get used to you",
+        "is_correct": false
+      },
+      {
+        "text": "Invite friends over so they can meet everyone",
+        "is_correct": false
+      },
+      {
+        "text": "Give them a quiet space and let them come to you",
+        "is_correct": true
+      },
+      {
+        "text": "Take them back to the shelter",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "kind": "learn",
+    "text": "Roughly how much should you budget per year for a dog?",
+    "explanation": "Food, vet visits, licensing and supplies add up. It usually comes to a few thousand dollars a year, and more if there is an emergency.",
+    "choices": [
+      {
+        "text": "Almost nothing after the adoption fee",
+        "is_correct": false
+      },
+      {
+        "text": "A few hundred dollars",
+        "is_correct": false
+      },
+      {
+        "text": "A few thousand dollars",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "Where do you live?",
+    "trait": "home",
+    "choices": [
+      {
+        "text": "Apartment or condo",
+        "value": "apartment"
+      },
+      {
+        "text": "House without a fenced yard",
+        "value": "house"
+      },
+      {
+        "text": "House with a fenced yard",
+        "value": "yard"
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "How active are you on a normal day?",
+    "trait": "energy",
+    "choices": [
+      {
+        "text": "I mostly relax at home",
+        "value": "1"
+      },
+      {
+        "text": "A short walk or two",
+        "value": "2"
+      },
+      {
+        "text": "Long walks every day",
+        "value": "3"
+      },
+      {
+        "text": "I run or hike a few times a week",
+        "value": "4"
+      },
+      {
+        "text": "I am always outside doing something",
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "How long would your dog be alone on a typical day?",
+    "trait": "alone",
+    "choices": [
+      {
+        "text": "Someone is almost always home",
+        "value": "1"
+      },
+      {
+        "text": "A couple of hours",
+        "value": "2"
+      },
+      {
+        "text": "About half the day",
+        "value": "3"
+      },
+      {
+        "text": "A full work day",
+        "value": "4"
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "How much experience do you have with dogs?",
+    "trait": "experience",
+    "choices": [
+      {
+        "text": "This would be my first dog",
+        "value": "1"
+      },
+      {
+        "text": "I have had a dog before",
+        "value": "2"
+      },
+      {
+        "text": "I have trained or fostered dogs",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "Are there children under 10 in your home?",
+    "trait": "kids",
+    "choices": [
+      {
+        "text": "Yes",
+        "value": "yes"
+      },
+      {
+        "text": "No",
+        "value": "no"
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "Do you have other pets?",
+    "trait": "pets",
+    "choices": [
+      {
+        "text": "No other pets",
+        "value": "none"
+      },
+      {
+        "text": "One or more dogs",
+        "value": "dogs"
+      },
+      {
+        "text": "One or more cats",
+        "value": "cats"
+      },
+      {
+        "text": "Both dogs and cats",
+        "value": "both"
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "What size of dog are you looking for?",
+    "trait": "size",
+    "choices": [
+      {
+        "text": "Small",
+        "value": "small"
+      },
+      {
+        "text": "Medium",
+        "value": "medium"
+      },
+      {
+        "text": "Large",
+        "value": "large"
+      },
+      {
+        "text": "No preference",
+        "value": "any"
+      }
+    ]
+  },
+  {
+    "kind": "match",
+    "text": "What age of dog would you like?",
+    "trait": "age",
+    "choices": [
+      {
+        "text": "Puppy",
+        "value": "puppy"
+      },
+      {
+        "text": "Adult",
+        "value": "adult"
+      },
+      {
+        "text": "Senior",
+        "value": "senior"
+      },
+      {
+        "text": "No preference",
+        "value": "any"
+      }
+    ]
+  }
+]
