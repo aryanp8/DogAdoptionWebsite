@@ -1,0 +1,17 @@
+<div class="dog-card">
+  <a href="{% url 'dog_detail' dog.id %}">
+    {% if dog.photo_url %}
+    <img src="{{ dog.photo_url }}" alt="{{ dog.name }}" class="dog-photo" loading="lazy" />
+    {% else %}
+    <div class="dog-photo dog-photo-empty">No photo yet</div>
+    {% endif %}
+  </a>
+  <div class="dog-info">
+    <h3 class="thq-heading-3">{{ dog.name }}</h3>
+    <p class="thq-body-small">
+      {{ dog.breed }} &middot; {{ dog.get_sex_display }} &middot; {{ dog.age_text }}
+    </p>
+    <p class="thq-body-small dog-shelter">{{ dog.shelter.name }}</p>
+    <a href="{% url 'dog_detail' dog.id %}" class="dog-link thq-body-small">Meet {{ dog.name }}</a>
+  </div>
+</div>

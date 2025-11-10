@@ -1,0 +1,42 @@
+{% extends "adoption/base.html" %}
+{% block title %}{{ dog.name }} - WoofMatch{% endblock %}
+{% block content %}
+<div class="thq-section-padding">
+  <div class="dog-detail thq-section-max-width">
+    {% if dog.photo_url %}
+    <img src="{{ dog.photo_url }}" alt="{{ dog.name }}" class="dog-detail-photo" />
+    {% endif %}
+    <div class="dog-detail-info">
+      <h1 class="thq-heading-2">{{ dog.name }}</h1>
+      <p class="thq-body-large">
+        {{ dog.breed }} &middot; {{ dog.get_sex_display }} &middot; {{ dog.age_text }} &middot; {{ dog.get_size_display }}
+      </p>
+      {% if dog.adopted %}
+      <p class="quiz-note">{{ dog.name }} has been adopted!</p>
+      {% endif %}
+      <p class="thq-body-large">{{ dog.description }}</p>
+      <ul class="dog-tags">
+        <li>Energy {{ dog.energy }}/5</li>
+        <li>{% if dog.good_with_kids %}Good with kids{% else %}Best without young kids{% endif %}</li>
+        <li>{% if dog.good_with_dogs %}Good with dogs{% else %}No other dogs{% endif %}</li>
+        <li>{% if dog.good_with_cats %}Good with cats{% else %}No cats{% endif %}</li>
+        {% if dog.needs_yard %}<li>Needs a fenced yard</li>{% endif %}
+        {% if dog.experience_needed == 3 %}<li>Experienced owner needed</li>{% endif %}
+      </ul>
+      <div class="dog-shelter-box">
+        <h3 class="thq-heading-3">{{ dog.shelter.name }}</h3>
+        <p class="thq-body-small">{{ dog.shelter.address }}</p>
+        <a
+          href="{{ dog.shelter.website }}"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="thq-button-filled"
+        >
+          Adopt through the shelter
+        </a>
+      </div>
+      <a href="{% url 'dogs' %}#dog-list" class="dog-link thq-body-small">Back to all dogs</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
