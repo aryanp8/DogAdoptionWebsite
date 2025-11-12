@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "lib": ["ES2019", "DOM"],
+    "module": "none",
+    "strict": true,
+    "outDir": "adoption/static/adoption/js"
+  },
+  "include": ["frontend/*.ts"]
+}
