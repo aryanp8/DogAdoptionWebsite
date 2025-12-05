@@ -1,0 +1,6 @@
+.git
+node_modules
+db.sqlite3
+staticfiles
+.env
+__pycache__
