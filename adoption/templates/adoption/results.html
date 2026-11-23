@@ -1,0 +1,125 @@
+{% extends "adoption/base.html" %}
+{% block title %}Your matches - WoofMatch{% endblock %}
+{% block content %}
+<div class="thq-section-padding">
+  <div class="thq-section-max-width results">
+    <h1 class="thq-heading-2">Your matches</h1>
+    {% if result.learn_total %}
+    <p class="thq-body-large">
+      You got {{ result.learn_correct }} out of {{ result.learn_total }} on the adoption
+      questions.
+      {% if result.learn_correct == result.learn_total %}
+      Looks like you are ready!
+      {% else %}
+      Have another look at the ones you missed before you bring a dog home.
+      {% endif %}
+    </p>
+    {% endif %}
+
+    {% if widened %}
+    <p class="quiz-note">
+      There are no dogs within {{ result.max_distance_km }} km of you right now, so here
+      are the closest ones we have.
+    </p>
+    {% endif %}
+
+    {% if result.chosen_dog %}
+    <div class="chosen">
+      <h3 class="thq-heading-3">You picked {{ result.chosen_dog.name }}!</h3>
+      <p class="thq-body-large">
+        {{ result.chosen_dog.name }} is at {{ result.chosen_dog.shelter.name }},
+        {{ result.chosen_dog.shelter.address }}. Adoptions are done through the shelter,
+        so the next step is to reach out to them.
+      </p>
+      <a
+        href="{{ result.chosen_dog.shelter.website }}"
+        target="_blank"
+        rel="noreferrer noopener"
+        class="thq-button-filled"
+      >
+        Go to the shelter's adoption page
+      </a>
+    </div>
+    {% endif %}
+
+    {% if not top %}
+    <p class="thq-body-large">
+      There are no dogs available right now. Check back soon.
+    </p>
+    {% endif %}
+
+    <div class="match-list">
+      {% for match in top %}
+      <div class="match-card{% if match.dog == result.chosen_dog %} match-chosen{% endif %}">
+        {% if match.dog.photo_url %}
+        <img src="{{ match.dog.photo_url }}" alt="{{ match.dog.name }}" class="match-photo" />
+        {% endif %}
+        <div class="match-info">
+          <span class="match-score">{{ match.score }}% match</span>
+          <h3 class="thq-heading-3">
+            <a href="{% url 'dog_detail' match.dog.id %}">{{ match.dog.name }}</a>
+          </h3>
+          <p class="thq-body-small">
+            {{ match.dog.breed }} &middot; {{ match.dog.get_sex_display }} &middot;
+            {{ match.dog.age_text }}
+          </p>
+          <p class="thq-body-small dog-shelter">
+            {{ match.dog.shelter.name }}{% if match.distance_km is not None %},
+            {{ match.distance_km|floatformat:1 }} km away{% endif %}
+          </p>
+          <p class="thq-body-small">{{ match.dog.description }}</p>
+          {% if match.reasons %}
+          <ul class="dog-tags">
+            {% for reason in match.reasons %}
+            <li>{{ reason }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          <form method="post" action="{% url 'choose_dog' result.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="dog" value="{{ match.dog.id }}" />
+            <button type="submit" class="thq-button-filled">Choose {{ match.dog.name }}</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if others %}
+    <h2 class="thq-heading-2 results-others">Not quite? Pick for yourself</h2>
+    <p class="thq-body-large">
+      The quiz is only a suggestion. Here is everyone else, best match first.
+    </p>
+    <div class="dog-grid">
+      {% for match in others %}
+      <div class="dog-card">
+        <a href="{% url 'dog_detail' match.dog.id %}">
+          {% if match.dog.photo_url %}
+          <img src="{{ match.dog.photo_url }}" alt="{{ match.dog.name }}" class="dog-photo" loading="lazy" />
+          {% else %}
+          <div class="dog-photo dog-photo-empty">No photo yet</div>
+          {% endif %}
+        </a>
+        <div class="dog-info">
+          <span class="match-score">{{ match.score }}% match</span>
+          <h3 class="thq-heading-3">{{ match.dog.name }}</h3>
+          <p class="thq-body-small">{{ match.dog.breed }} &middot; {{ match.dog.age_text }}</p>
+          <p class="thq-body-small dog-shelter">
+            {{ match.dog.shelter.name }}{% if match.distance_km is not None %},
+            {{ match.distance_km|floatformat:1 }} km away{% endif %}
+          </p>
+          <form method="post" action="{% url 'choose_dog' result.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="dog" value="{{ match.dog.id }}" />
+            <button type="submit" class="thq-button-outline">Choose {{ match.dog.name }}</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <a href="{% url 'quiz' %}" class="dog-link thq-body-small">Retake the quiz</a>
+  </div>
+</div>
+{% endblock %}
