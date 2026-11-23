@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -53,9 +54,9 @@
     />
   </head>
   <body>
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="{% static 'adoption/css/style.css' %}" />
     <div>
-      <link href="./404.css" rel="stylesheet" />
+      <link href="{% static 'adoption/css/404.css' %}" rel="stylesheet" />
 
       <div class="not-found-container1">
         <h3>OOPS! PAGE NOT FOUND</h3>
@@ -66,6 +67,7 @@
           <h2 class="not-found-text3">
             WE ARE SORRY, BUT THE PAGE YOU REQUESTED WAS NOT FOUND
           </h2>
+          <a href="/" class="thq-button-filled not-found-home">Back to home</a>
         </div>
       </div>
     </div>

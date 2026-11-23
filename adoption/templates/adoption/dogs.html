@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Dogs - WoofMatch</title>
+    <meta property="og:title" content="Dogs - WoofMatch" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta property="twitter:card" content="summary_large_image" />
+
+    <style data-tag="reset-style-sheet">
+      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}html { scroll-behavior: smooth  }
+    </style>
+    <style data-tag="default-style-sheet">
+      html {
+        font-family: Inter;
+        font-size: 16px;
+      }
+
+      body {
+        font-weight: 400;
+        font-style:normal;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+        line-height: 1.15;
+        color: var(--dl-color-theme-neutral-dark);
+        background: var(--dl-color-theme-neutral-light);
+
+        fill: var(--dl-color-theme-neutral-dark);
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/animate.css@4.1.1/animate.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@teleporthq/teleport-custom-scripts/dist/style.css"
+    />
+  </head>
+  <body>
+    <link rel="stylesheet" href="{% static 'adoption/css/style.css' %}" />
+    <div>
+      <link href="{% static 'adoption/css/dogs.css' %}" rel="stylesheet" />
+      <link href="{% static 'adoption/css/app.css' %}" rel="stylesheet" />
+
+      <div class="dogs-container">
+        <navbar8-wrapper class="navbar8-wrapper">
+          <!--Navbar8 component-->
+          <header class="navbar8-container1">
+            <header data-thq="thq-navbar" class="navbar8-navbar-interactive">
+              <div data-thq="thq-navbar-nav" class="navbar8-desktop-menu">
+                <nav class="navbar8-links1">
+                  <a
+                    href="{% url 'home' %}"
+                    class="navbar8-link31 thq-link thq-body-small"
+                  >
+                    <fragment class="dogs-fragment12">
+                      <span class="dogs-text12">Home</span>
+                    </fragment>
+                  </a>
+                  <a
+                    href="{% url 'quiz' %}"
+                    class="navbar8-link32 thq-link thq-body-small"
+                  >
+                    <fragment class="dogs-fragment18">
+                      <span class="dogs-text18">
+                        <span>Take the Quiz</span>
+                        <br />
+                      </span>
+                    </fragment>
+                  </a>
+                </nav>
+                <div class="navbar8-buttons1"></div>
+              </div>
+              <div data-thq="thq-burger-menu" class="navbar8-burger-menu">
+                <svg viewBox="0 0 1024 1024" class="navbar8-icon14">
+                  <path
+                    d="M128 554.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667zM128 298.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667zM128 810.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667z"
+                  ></path>
+                </svg>
+              </div>
+              <div data-thq="thq-mobile-menu" class="navbar8-mobile-menu">
+                <div class="navbar8-nav">
+                  <div class="navbar8-top">
+                    <span class="thq-body-large">WoofMatch</span>
+                    <div data-thq="thq-close-menu" class="navbar8-close-menu">
+                      <svg viewBox="0 0 1024 1024" class="navbar8-icon16">
+                        <path
+                          d="M810 274l-238 238 238 238-60 60-238-238-238 238-60-60 238-238-238-238 60-60 238 238 238-238z"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <nav class="navbar8-links2">
+                    <a href="{% url 'home' %}" class="thq-link thq-body-small">Home</a>
+                    <a href="{% url 'quiz' %}" class="thq-link thq-body-small">Take the Quiz</a>
+                    <a href="{% url 'dogs' %}" class="thq-link thq-body-small">View Dogs</a>
+                  </nav>
+                </div>
+              </div>
+            </header>
+                      </header>
+        </navbar8-wrapper>
+        <contact11-wrapper class="contact11-wrapper">
+          <!--Contact11 component-->
+          <div class="contact11-container thq-section-padding">
+            <div class="contact11-max-width thq-section-max-width">
+              <div class="contact11-section-title">
+                <div class="contact11-content1">
+                  <h2 class="thq-heading-2">
+                    <fragment class="dogs-fragment32">
+                      <span class="dogs-text34">Shelters</span>
+                    </fragment>
+                  </h2>
+                  <p class="thq-body-large">
+                    <fragment class="dogs-fragment28">
+                      <span class="dogs-text30">
+                        Check out the current shelters we support, and their dog
+                        list!
+                      </span>
+                    </fragment>
+                  </p>
+                </div>
+              </div>
+              <div class="contact11-content2 thq-flex-row">
+                <div class="contact11-content3">
+                  {% for shelter in shelters %}
+                  <div class="contact11-content4">
+                    <div class="contact11-contact-info1" data-shelter="{{ shelter.id }}">
+                      <h3 class="contact11-text12 thq-heading-3">
+                        {{ shelter.name }}
+                      </h3>
+                      <p class="thq-body-large">
+                        Based in {{ shelter.city }}, Ontario @ {{ shelter.address }}
+                      </p>
+                      <p class="thq-body-small shelter-distance" hidden></p>
+                      <a
+                        href="{{ shelter.website }}"
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        class="contact11-email thq-body-small"
+                      >
+                        {{ shelter.website }}
+                      </a>
+                      <a href="{% url 'dogs' %}?shelter={{ shelter.id }}#dog-list" class="thq-body-small shelter-dogs-link">
+                        See their {{ shelter.dogs.count }} dogs
+                      </a>
+                    </div>
+                  </div>
+                  {% empty %}
+                  <p class="thq-body-large">No shelters have been added yet.</p>
+                  {% endfor %}
+                  <button type="button" id="near-me" class="thq-button-outline" data-url="{% url 'nearby_shelters' %}">
+                    Find the closest shelter to me
+                  </button>
+                </div>
+                <iframe
+                  src="https://www.google.com/maps/embed/v1/search?key=AIzaSyDTiSOCcGVWxtHt0Dz--ZUHWG3G27r0HZU&amp;q=dog+shelters&amp;center=43.6945196,-79.7509323&amp;zoom=9"
+                  title="Map"
+                  class="contact11-iframe thq-img-ratio-16-9"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </contact11-wrapper>
+        <div id="dog-list" class="dog-section thq-section-padding">
+          <div class="thq-section-max-width">
+            <h2 class="thq-heading-2">Dogs</h2>
+            <p class="thq-body-large">
+              Sample dogs from each shelter. Pick one you like, or
+              <a href="{% url 'quiz' %}" class="dog-link">take the quiz</a> to get matched.
+            </p>
+            <form method="get" action="{% url 'dogs' %}#dog-list" class="dog-filters">
+              <select name="shelter" class="dog-select">
+                <option value="">All shelters</option>
+                {% for shelter in shelters %}
+                <option value="{{ shelter.id }}" {% if shelter_id == shelter.id|stringformat:"d" %}selected{% endif %}>{{ shelter.name }}</option>
+                {% endfor %}
+              </select>
+              <select name="size" class="dog-select">
+                <option value="">Any size</option>
+                {% for value, label in sizes %}
+                <option value="{{ value }}" {% if size == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="thq-button-filled">Filter</button>
+            </form>
+            <div class="dog-grid">
+              {% for dog in dogs %}
+              {% include "adoption/dog_card.html" %}
+              {% empty %}
+              <p class="thq-body-large">No dogs match that filter right now.</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <footer4-wrapper class="footer4-wrapper">
+          <!--Footer4 component-->
+          <footer class="footer4-footer7 thq-section-padding">
+            <div class="footer4-max-width thq-section-max-width">
+              <div class="footer4-content">
+                <div class="footer4-links"></div>
+              </div>
+              <div class="footer4-credits">
+                <div class="thq-divider-horizontal"></div>
+              </div>
+            </div>
+          </footer>
+        </footer4-wrapper>
+      </div>
+    </div>
+    <script
+      defer=""
+      src="https://unpkg.com/@teleporthq/teleport-custom-scripts"
+    ></script>
+    <script src="{% static 'adoption/js/dogs.js' %}"></script>
+  </body>
+</html>

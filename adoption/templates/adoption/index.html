@@ -1,0 +1,425 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>WoofMatch</title>
+    <meta property="og:title" content="WoofMatch" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta property="twitter:card" content="summary_large_image" />
+
+    <style data-tag="reset-style-sheet">
+      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}html { scroll-behavior: smooth  }
+    </style>
+    <style data-tag="default-style-sheet">
+      html {
+        font-family: Inter;
+        font-size: 16px;
+      }
+
+      body {
+        font-weight: 400;
+        font-style:normal;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+        line-height: 1.15;
+        color: var(--dl-color-theme-neutral-dark);
+        background: var(--dl-color-theme-neutral-light);
+
+        fill: var(--dl-color-theme-neutral-dark);
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/animate.css@4.1.1/animate.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@teleporthq/teleport-custom-scripts/dist/style.css"
+    />
+  </head>
+  <body>
+    <link rel="stylesheet" href="{% static 'adoption/css/style.css' %}" />
+    <div>
+      <link href="{% static 'adoption/css/index.css' %}" rel="stylesheet" />
+      <link href="{% static 'adoption/css/app.css' %}" rel="stylesheet" />
+
+      <div class="home-container">
+        <navbar8-wrapper class="navbar8-wrapper">
+          <!--Navbar8 component-->
+          <header class="navbar8-container1">
+            <header data-thq="thq-navbar" class="navbar8-navbar-interactive">
+              <div data-thq="thq-navbar-nav" class="navbar8-desktop-menu">
+                <nav class="navbar8-links1">
+                  <a
+                    href="{% url 'quiz' %}"
+                    class="navbar8-link31 thq-link thq-body-small"
+                  >
+                    <fragment class="home-fragment12">
+                      <span class="home-text12">Take the Quiz</span>
+                    </fragment>
+                  </a>
+                  <a
+                    href="{% url 'dogs' %}"
+                    class="navbar8-link32 thq-link thq-body-small"
+                  >
+                    <fragment class="home-fragment18">
+                      <span class="home-text18">View Dogs</span>
+                    </fragment>
+                  </a>
+                </nav>
+                <div class="navbar8-buttons1"></div>
+              </div>
+              <div data-thq="thq-burger-menu" class="navbar8-burger-menu">
+                <svg viewBox="0 0 1024 1024" class="navbar8-icon14">
+                  <path
+                    d="M128 554.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667zM128 298.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667zM128 810.667h768c23.552 0 42.667-19.115 42.667-42.667s-19.115-42.667-42.667-42.667h-768c-23.552 0-42.667 19.115-42.667 42.667s19.115 42.667 42.667 42.667z"
+                  ></path>
+                </svg>
+              </div>
+              <div data-thq="thq-mobile-menu" class="navbar8-mobile-menu">
+                <div class="navbar8-nav">
+                  <div class="navbar8-top">
+                    <span class="thq-body-large">WoofMatch</span>
+                    <div data-thq="thq-close-menu" class="navbar8-close-menu">
+                      <svg viewBox="0 0 1024 1024" class="navbar8-icon16">
+                        <path
+                          d="M810 274l-238 238 238 238-60 60-238-238-238 238-60-60 238-238-238-238 60-60 238 238 238-238z"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <nav class="navbar8-links2">
+                    <a href="{% url 'home' %}" class="thq-link thq-body-small">Home</a>
+                    <a href="{% url 'quiz' %}" class="thq-link thq-body-small">Take the Quiz</a>
+                    <a href="{% url 'dogs' %}" class="thq-link thq-body-small">View Dogs</a>
+                  </nav>
+                </div>
+              </div>
+            </header>
+                      </header>
+        </navbar8-wrapper>
+        <hero17-wrapper class="hero17-wrapper">
+          <!--Hero17 component-->
+          <div class="hero17-header78">
+            <div
+              class="hero17-column thq-section-padding thq-section-max-width"
+            >
+              <div class="hero17-content1">
+                <h1 class="hero17-text1 thq-heading-1">
+                  <fragment class="home-fragment28">
+                    <span class="home-text30">WoofMatch</span>
+                  </fragment>
+                </h1>
+                <p class="hero17-text2 thq-body-large">
+                  <fragment class="home-fragment27">
+                    <span class="home-text29">
+                      Match with a dog in a shelter near you by taking an
+                      interactive quiz, or skip the quiz and choose a dog from
+                      the many shelters around you!
+                    </span>
+                  </fragment>
+                </p>
+              </div>
+              <div class="hero17-actions">
+                <a href="{% url 'quiz' %}" class="hero17-button1 thq-button-filled">
+                  <span class="thq-body-small">
+                    <fragment class="home-fragment25">
+                      <span class="home-text25">
+                        <span>Get Started</span>
+                        <br />
+                      </span>
+                    </fragment>
+                  </span>
+                </a>
+                <a href="{% url 'dogs' %}" class="hero17-button2 thq-button-filled">
+                  <span class="thq-body-small">
+                    <fragment class="home-fragment26">
+                      <span class="home-text28">View Dogs</span>
+                    </fragment>
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div class="hero17-content2">
+              <div
+                class="hero17-row-container1 thq-mask-image-horizontal thq-animated-group-container-horizontal"
+              >
+                <div class="hero17-strip1 thq-animated-group-horizontal">
+                  {% for dog in strip1 %}
+                  <img
+                    alt="{{ dog.name }}"
+                    src="{{ dog.photo_url }}"
+                    class="hero17-placeholder-image10 thq-img-scale thq-img-ratio-1-1"
+                  />
+                  {% endfor %}
+                </div>
+                <div class="thq-animated-group-horizontal">
+                  {% for dog in strip1 %}
+                  <img
+                    alt="{{ dog.name }}"
+                    src="{{ dog.photo_url }}"
+                    class="hero17-placeholder-image10 thq-img-scale thq-img-ratio-1-1"
+                  />
+                  {% endfor %}
+                </div>
+              </div>
+              <div
+                class="hero17-row-container2 thq-mask-image-horizontal thq-animated-group-container-horizontal"
+              >
+                <div class="thq-animated-group-horizontal-reverse">
+                  {% for dog in strip2 %}
+                  <img
+                    alt="{{ dog.name }}"
+                    src="{{ dog.photo_url }}"
+                    class="hero17-placeholder-image18 thq-img-scale thq-img-ratio-1-1"
+                  />
+                  {% endfor %}
+                </div>
+                <div class="thq-animated-group-horizontal-reverse">
+                  {% for dog in strip2 %}
+                  <img
+                    alt="{{ dog.name }}"
+                    src="{{ dog.photo_url }}"
+                    class="hero17-placeholder-image18 thq-img-scale thq-img-ratio-1-1"
+                  />
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="hero17-container2">
+                <style>
+                  @keyframes scroll-x {
+                    from {
+                      transform: translateX(0);
+                    }
+                    to {
+                      transform: translateX(calc(-100% - 16px));
+                    }
+                  }
+
+                  @keyframes scroll-y {
+                    from {
+                      transform: translateY(0);
+                    }
+                    to {
+                      transform: translateY(calc(-100% - 16px));
+                    }
+                  }
+                </style>
+              </div>
+            </div>
+          </div>
+        </hero17-wrapper>
+        <cta26-wrapper class="cta26-wrapper">
+          <!--CTA26 component-->
+          <div class="thq-section-padding">
+            <div class="thq-section-max-width">
+              <div class="cta26-accent2-bg">
+                <div class="cta26-accent1-bg">
+                  <div class="cta26-container2">
+                    <div class="cta26-content">
+                      <span class="thq-heading-2">
+                        <fragment class="home-fragment31">
+                          <span class="home-text33">
+                            Find Your Perfect Match Today!
+                          </span>
+                        </fragment>
+                      </span>
+                      <p class="thq-body-large">
+                        <fragment class="home-fragment30">
+                          <span class="home-text32">
+                            Take the quiz now to discover which shelter dog is
+                            the best fit for you.
+                          </span>
+                        </fragment>
+                      </p>
+                    </div>
+                    <div class="cta26-actions">
+                      <a
+                        href="{% url 'quiz' %}"
+                        class="cta26-navlink thq-button-filled"
+                      >
+                        <span>
+                          <fragment class="home-fragment29">
+                            <span class="home-text31">Start Quiz</span>
+                          </fragment>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </cta26-wrapper>
+        <features25-wrapper id="about" class="features25-wrapper">
+          <!--Features25 component-->
+          <div class="thq-section-padding">
+            <div class="features25-container2 thq-section-max-width">
+              <div class="features25-tabs-menu">
+                <div class="features25-tab-horizontal1">
+                  <div class="features25-divider-container1">
+                    <div class="features25-container3"></div>
+                  </div>
+                  <div class="features25-content1">
+                    <h2 class="thq-heading-2">
+                      <fragment class="home-fragment32">
+                        <span class="home-text34">
+                          Personalized Dog Matching
+                        </span>
+                      </fragment>
+                    </h2>
+                    <span class="thq-body-small">
+                      <fragment class="home-fragment35">
+                        <span class="home-text37">
+                          Our system uses personality-based pairing logic to
+                          match users with shelter dogs that fit their lifestyle
+                          and preferences.
+                        </span>
+                      </fragment>
+                    </span>
+                  </div>
+                </div>
+                <div class="features25-tab-horizontal2">
+                  <div class="features25-divider-container2">
+                    <div class="features25-container4"></div>
+                  </div>
+                  <div class="features25-content2">
+                    <h2 class="thq-heading-2">
+                      <fragment class="home-fragment33">
+                        <span class="home-text35">Interactive Quiz System</span>
+                      </fragment>
+                    </h2>
+                    <span class="thq-body-small">
+                      <fragment class="home-fragment36">
+                        <span class="home-text38">
+                          Educational quiz system that helps users understand
+                          fostering responsibilities and guides them to suitable
+                          shelter dogs.
+                        </span>
+                      </fragment>
+                    </span>
+                  </div>
+                </div>
+                <div class="features25-tab-horizontal3">
+                  <div class="features25-divider-container3">
+                    <div class="features25-container5"></div>
+                  </div>
+                  <div class="features25-content3">
+                    <h2 class="thq-heading-2">
+                      <fragment class="home-fragment34">
+                        <span class="home-text36">User Choice Flexibility</span>
+                      </fragment>
+                    </h2>
+                    <span class="thq-body-small">
+                      <fragment class="home-fragment37">
+                        <span class="home-text39">
+                          Users have the flexibility to choose from a selection
+                          of shelter dogs based on their preferences and
+                          compatibility.
+                        </span>
+                      </fragment>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="features25-image-container">
+                <img
+                  alt="Personalized Dog Matching Image"
+                  src="https://images.unsplash.com/photo-1522276498395-f4f68f7f8454?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w5MTMyMXwwfDF8cmFuZG9tfHx8fHx8fHx8MTc1MjUzMDMxMHw&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
+                  class="features25-image1 thq-img-ratio-16-9"
+                />
+                <img
+                  alt="Interactive Quiz System Image"
+                  src="https://images.unsplash.com/photo-1655780420847-18a80585d288?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w5MTMyMXwwfDF8cmFuZG9tfHx8fHx8fHx8MTc1MjUzMDMxMXw&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
+                  class="features25-image2 thq-img-ratio-16-9"
+                />
+                <img
+                  alt="User Choice Flexibility Image"
+                  src="https://images.unsplash.com/photo-1654053296230-3bad80421338?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w5MTMyMXwwfDF8cmFuZG9tfHx8fHx8fHx8MTc1MjUzMDMxMHw&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
+                  class="features25-image3 thq-img-ratio-16-9"
+                />
+              </div>
+            </div>
+          </div>
+        </features25-wrapper>
+        <contact10-wrapper class="contact10-wrapper">
+          <!--Contact10 component-->
+          <div class="contact10-container1 thq-section-padding">
+            <div class="contact10-max-width thq-section-max-width">
+              <div class="contact10-container2">
+                <div class="contact10-content1 thq-flex-row">
+                  <div class="contact10-content2">
+                    <h2 class="thq-heading-2">
+                      <fragment class="home-fragment38">
+                        <span class="home-text40">Locations</span>
+                      </fragment>
+                    </h2>
+                  </div>
+                </div>
+              </div>
+              <div class="contact10-content3 thq-flex-row">
+                <div class="contact10-container3">
+                  <h3 class="contact10-text2 thq-heading-3">
+                    <fragment class="home-fragment39">
+                      <span class="home-text41">GTA, Canada</span>
+                    </fragment>
+                  </h3>
+                  <img
+                    alt="image"
+                    src="{% static 'adoption/img/gta.jpg' %}"
+                    class="contact10-image"
+                  />
+                  <p class="thq-body-large">
+                    <fragment class="home-fragment40">
+                      <span class="home-text42">
+                        Currently works for dog shelters in the GTA, Ontario
+                        Canada!
+                      </span>
+                    </fragment>
+                  </p>
+                  <div class="contact10-container4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </contact10-wrapper>
+        <footer4-wrapper class="footer4-wrapper">
+          <!--Footer4 component-->
+          <footer class="footer4-footer7 thq-section-padding">
+            <div class="footer4-max-width thq-section-max-width">
+              <div class="footer4-content">
+                <div class="footer4-links"></div>
+              </div>
+              <div class="footer4-credits">
+                <div class="thq-divider-horizontal"></div>
+              </div>
+            </div>
+          </footer>
+        </footer4-wrapper>
+      </div>
+    </div>
+    <script
+      defer=""
+      src="https://unpkg.com/@teleporthq/teleport-custom-scripts"
+    ></script>
+  </body>
+</html>
