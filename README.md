@@ -6,6 +6,13 @@ get matched, or skip it and pick a dog yourself.
 
 Built with Python, Django, PostgreSQL, HTML/CSS, TypeScript and Docker.
 
+## Inspiration
+While watching the news, I came across a broadcast highlighting how many local dog 
+shelters have reached maximum capacity, encouraging people to consider adopting if they can. 
+This inspired me to build something that would not only help people find and adopt a dog from 
+a local shelter based on their lifestyle and personality, but also ensure they understand the 
+responsibilities that come with adopting a dog.
+
 ## How it works
 
 - The quiz starts with a few questions about what adopting a dog involves, with the
